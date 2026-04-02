@@ -1,55 +1,81 @@
-import React, { useState } from 'react'
-import "./Style.css"
+import React, { useState } from 'react';
+import "./Style.css";
 
 function CountEvenAndOdd() {
+  const [evenNum, setEvenNum] = useState(0);
+  const [oddNum, setOddNum] = useState(1);
+  const [evenMsg, setEvenMsg] = useState("");
+  const [oddMsg, setOddMsg] = useState("");
 
-    const [EvenNum,setEvenNum] = useState(0)
-    const [OddNum,setOddNum] = useState(1)
+  const flash = (setter, text) => {
+    setter(text);
+    setTimeout(() => setter(""), 1800);
+  };
 
-    const changeIncre =()=>{
-      
-        setEvenNum(pre=>pre= (EvenNum<100?EvenNum+2:(setEvenNum(0),alert("not over the 100"))));
-        
-    }
-    const changeIncreodd =()=>{
-      
-        setOddNum(pre=>pre= (OddNum<100?OddNum+2:(setOddNum(1),alert("not over the 100"))));
-    }
+  const incrEven = () => {
+    if (evenNum >= 100) { flash(setEvenMsg, "Max 100 reached"); return; }
+    setEvenNum(n => n + 2);
+  };
+  const decrEven = () => {
+    if (evenNum <= 0) { flash(setEvenMsg, "Min 0 reached"); return; }
+    setEvenNum(n => n - 2);
+  };
+  const randomEven = () => {
+    const r = Math.floor(Math.random() * 51) * 2;
+    setEvenNum(r);
+    flash(setEvenMsg, `Random → ${r}`);
+  };
 
-    const changedecre =()=>{
-      
-        setEvenNum(pre=>pre= (EvenNum>0?EvenNum-2:(setEvenNum(0),alert("not over the 0"))));
-        
-    }
-    const changedecreodd =()=>{
-     
-        setOddNum(pre=>pre= (OddNum>0?OddNum-2:(setOddNum(1),alert("not over the 0"))));
-    }
+  const incrOdd = () => {
+    if (oddNum >= 99) { flash(setOddMsg, "Max 99 reached"); return; }
+    setOddNum(n => n + 2);
+  };
+  const decrOdd = () => {
+    if (oddNum <= 1) { flash(setOddMsg, "Min 1 reached"); return; }
+    setOddNum(n => n - 2);
+  };
+  const randomOdd = () => {
+    const r = Math.floor(Math.random() * 50) * 2 + 1;
+    setOddNum(r);
+    flash(setOddMsg, `Random → ${r}`);
+  };
 
   return (
-    <>
-    <div className='evenodd'>
-    <div className='evenhandle'>
-        <h2>Number Count in Even</h2>
-        <h3>Count  {EvenNum}</h3>
-        <p>Count is Even</p>
-        <button onClick={changeIncre}>Increment</button>
-        <button onClick={changedecre}>Decrement</button>
-        <p>Increment By Random Number Between 0 to 100</p>
+    <div className="page">
+      <h1 className="page-title">Even & Odd Counter</h1>
+      <div className="grid">
 
-    </div>
-    <div className='oddhandle'>
-        <h2>Number Count in Odd</h2>
-        <h3>Count  {OddNum}</h3>
-        <p>Count is Odd</p>
-        <button onClick={changeIncreodd}>Increment</button>
-        <button onClick={changedecreodd}>Decrement</button>
-        <p>Increment By Random Number Between 0 to 100</p>
+        <div className="card even-card">
+          <span className="card-label">EVEN</span>
+          <div className="count-display">{evenNum}</div>
+          <p className="card-hint">Count is Even</p>
+          {evenMsg && <p className="flash-msg">{evenMsg}</p>}
+          <div className="btn-row">
+            <button className="btn" onClick={decrEven}>−</button>
+            <button className="btn" onClick={incrEven}>+</button>
+          </div>
+          <button className="btn btn-random" onClick={randomEven}>
+            Random 0–100
+          </button>
+        </div>
 
+        <div className="card odd-card">
+          <span className="card-label">ODD</span>
+          <div className="count-display">{oddNum}</div>
+          <p className="card-hint">Count is Odd</p>
+          {oddMsg && <p className="flash-msg">{oddMsg}</p>}
+          <div className="btn-row">
+            <button className="btn" onClick={decrOdd}>−</button>
+            <button className="btn" onClick={incrOdd}>+</button>
+          </div>
+          <button className="btn btn-random" onClick={randomOdd}>
+            Random 1–99
+          </button>
+        </div>
+
+      </div>
     </div>
-    </div>
-    </>
-  )
+  );
 }
 
-export default CountEvenAndOdd
+export default CountEvenAndOdd;

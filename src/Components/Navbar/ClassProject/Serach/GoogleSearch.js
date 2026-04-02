@@ -1,35 +1,77 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
+import "./Google.css";
 
 function GoogleSearch() {
-    const [search , setSearch] = useState("")
-    const [res , setres] = useState(false)
-    
-    const changefunc =(e)=>{
-      e.preventDefault();
-      setSearch(e.target.value)
-      
-    }
+  const [search, setSearch] = useState("");
+  const [showResults, setShowResults] = useState(false);
 
-    const Data = [{name:"Gopal"},{name:"Sasi"},{name:"Avinash"},{name:"Chandrashekar"},{name:"Basha"},{name:"Anil"},{name:"Naveen"}];
-    const [store] = useState(Data);
+  // Your Data Array
+  const Data = [
+    { name: "Gopal" },
+    { name: "Sasi" },
+    { name: "Avinash" },
+    { name: "Chandrashekar" },
+    { name: "Basha" },
+    { name: "Anil" },
+    { name: "Naveen" }
+  ];
 
-    const getStore = store.filter(data=>
-        data.name.toLowerCase().includes(search.toLowerCase())
-    )
+  // Filtering Logic
+  const filteredResults = Data.filter((item) =>
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <div>
-      <div>
-        <h2>Google Search</h2>
-        <input style={{width:"100%",borderRadius:"10px"}} type="text" onChange={changefunc} onClick={()=>setres(true)} onMouseEnter={()=>setres(false)}/>
-       
+    <div className="google-wrapper">
+      <div className="search-container">
+        
+        {/* Official Google Logo */}
+        <img 
+          src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" 
+          alt="Google Logo" 
+          className="google-logo" 
+        />
 
-        {res?getStore.map((value,index)=>(
-            <p key={index}>{value.name}</p>
-        )):null}
+        {/* Search Box Wrapper */}
+        <div className={`search-box-wrapper ${showResults && search ? "has-results" : ""}`}>
+          <div className="input-group">
+            <span className="search-icon">🔍</span>
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search Google or type a URL"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onFocus={() => setShowResults(true)}
+              /* Delay blur to allow clicks on list items */
+              onBlur={() => setTimeout(() => setShowResults(false), 200)}
+            />
+          </div>
+
+          {/* Search Suggestions Dropdown */}
+          {showResults && search && (
+            <ul className="results-list">
+              {filteredResults.map((value, index) => (
+                <li 
+                  key={index} 
+                  className={`result-item ${value.name === "Avinash" ? "special-block" : ""}`}
+                >
+                  <span className="clock-icon">🕒</span>
+                  <span className="name-text">{value.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Google Buttons */}
+        <div className="button-row">
+          <button className="google-btn">Google Search</button>
+          <button className="google-btn">I'm Feeling Lucky</button>
+        </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default GoogleSearch
+export default GoogleSearch;

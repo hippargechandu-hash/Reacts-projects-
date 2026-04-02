@@ -1,0 +1,23 @@
+.nn{
+    background-color: aliceblue;
+    height: 300px;
+    width: 600px;
+    justify-content: center;
+    text-align: center;
+    margin-left: 120px;
+
+}
+h1{
+    margin-top: 30px;
+}
+
+.print img{
+    width: 250px;
+    height: 150px;
+    margin: 10px;
+}
+.Banana{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}

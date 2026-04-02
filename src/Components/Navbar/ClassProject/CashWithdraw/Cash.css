@@ -1,0 +1,44 @@
+/* 1. The Parent Wrapper (Crucial for centering) */
+.page-wrapper {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+  /* Use the full viewport height */
+  min-height: 100vh; 
+  width: 100%;
+  
+  /* Flexbox Centering */
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  
+  background-color: #0f172a; /* Deep background to make the card pop */
+  overflow: hidden;         /* Prevents page-level scrollbars */
+}
+
+/* 2. The Card (Centered Element) */
+.cash {
+  width: 90%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 30px;
+  
+  /* Box Shadow for depth */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  
+  /* Ensures internal content doesn't break centering */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Small Screen Adjustment */
+@media (max-width: 480px) {
+  .page-wrapper {
+    /* If the screen is very short, align to top so it's not cut off */
+    align-items: flex-start;
+    padding-top: 30px;
+    overflow-y: auto; /* Allow scrolling only if the phone is tiny */
+  }
+}

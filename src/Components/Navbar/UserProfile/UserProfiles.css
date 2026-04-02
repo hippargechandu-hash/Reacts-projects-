@@ -1,0 +1,38 @@
+/* Target the image container inside your HeaderEx component */
+.profiles-grid img {
+  width: 100px;          /* Small, consistent width */
+  height: 100px;         /* Same height for a perfect circle/square */
+  object-fit: cover;    /* Prevents the image from stretching */
+  border-radius: 50%;   /* Makes it a circle */
+  border: 3px solid #3b82f6; /* Optional: adds a blue border around the photo */
+  margin-bottom: 15px;  /* Space between image and name */
+  background-color: #334155; /* Fallback color while loading */
+}
+
+/* If you want the image and text to be in a specific container */
+.profile-card {
+  background: #1e293b;
+  padding: 24px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers the small image */
+  transition: transform 0.3s ease;
+  border: 1px solid #334155;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  border-color: #3b82f6;
+}
+body{
+    background-color: black;
+}
+.user-search-input{
+    height: 50px;
+
+    width: 250px;
+    background-color: #1e293b;
+    border-radius: 20px;
+    text-align: center;
+}

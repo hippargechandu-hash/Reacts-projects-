@@ -1,0 +1,140 @@
+/* 1. Global Wrapper & Layout */
+.sp-wrap {
+  background-color: #121212; /* Dark dashboard theme */
+  padding: 40px;
+  border-radius: 32px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  font-family: 'Rajdhani', sans-serif; /* Great for digital displays */
+  color: #e8e8e8;
+  margin: 20px auto;
+}
+
+.sp-label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* 2. SVG Gauge Styling */
+.sp-gauge {
+  position: relative;
+  margin-bottom: -40px; /* Pulls the reading closer to the arc */
+}
+
+.sp-arc-bg {
+  fill: none;
+  stroke: #222;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.sp-arc-fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke 0.6s ease, stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 5px currentColor); /* Subtle glow effect */
+}
+
+.sp-center {
+  fill: #1a1a1a;
+  stroke: #444;
+  stroke-width: 2;
+}
+
+/* Gauge scale labels */
+svg text {
+  fill: #666;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* 3. Speed Reading Display */
+.sp-reading {
+  text-align: center;
+  margin-top: 10px;
+  z-index: 1;
+}
+
+.sp-num {
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.sp-unit {
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.sp-status {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border: 1px solid currentColor;
+  transition: all 0.4s ease;
+}
+
+/* 4. Controls/Buttons */
+.sp-btns {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.sp-btn {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.accel {
+  background-color: #e8e8e8;
+  color: #121212;
+}
+
+.accel:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(255, 255, 255, 0.1);
+}
+
+.brake {
+  background-color: transparent;
+  color: #e8e8e8;
+  border: 2px solid #333;
+}
+
+.brake:hover {
+  border-color: #555;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sp-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Animation for the Needle */
+g {
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

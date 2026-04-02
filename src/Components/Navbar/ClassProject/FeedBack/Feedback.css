@@ -1,102 +1,50 @@
-/* Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-/* Page Background */
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-/* Main Card */
-.emoji {
-  width: 100%;
-  max-width: 450px;
+/* 1. The Container */
+.emoji-box {
   background: #ffffff;
-  padding: 40px 30px;
-  border-radius: 30px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  text-align: center;
-  transition: 0.3s ease;
-}
-.emoji-wrapper {
-  min-height: 100%;
-  width: 100%;
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 40px 60px; /* Increased padding for a larger card */
+  border-radius: 32px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  gap: 40px; /* More space between emojis */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
 }
 
-.emoji:hover {
-  transform: translateY(-5px);
-}
-
-/* Heading */
-.emoji h2 {
-  font-size: 20px;
-  margin-bottom: 25px;
-  color: #333;
-  line-height: 1.4;
-}
-
-/* Emoji Buttons */
-.emoji div button {
-  font-size: 28px;
-  margin: 10px;
-  padding: 12px 16px;
+/* 2. Emoji Button Size */
+.emoji-btn {
+  background: transparent;
   border: none;
-  border-radius: 12px;
-  background: #f1f3ff;
+  
+  /* Increased from 3.5rem to 5rem */
+  font-size: 5rem; 
+  
   cursor: pointer;
-  transition: 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
 }
 
-.emoji div button:hover {
-  background: #667eea;
-  color: white;
-  transform: scale(1.2);
+/* 3. Hover Effect (The "Pop") */
+.emoji-btn:hover {
+  /* Increases the size even more on hover */
+  transform: scale(1.4); 
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.15));
 }
 
-/* Selected Feedback Button */
-.emoji > button {
-  font-size: 40px;
-  padding: 15px 20px;
-  border-radius: 15px;
-  border: none;
-  background: #667eea;
-  color: white;
-  margin-bottom: 15px;
+/* 4. Active Click Effect */
+.emoji-btn:active {
+  transform: scale(0.9);
+  transition: transform 0.1s;
 }
 
-/* Thank You Text */
-.emoji p {
-  font-size: 18px;
-  font-weight: 600;
-  color: #2ecc71;
-}
-
-/* Responsive */
+/* 5. Mobile Adjustment */
 @media (max-width: 480px) {
-  .emoji {
-    padding: 25px 20px;
+  .emoji-btn {
+    font-size: 3.5rem; /* Slightly smaller for mobile screens */
   }
-
-  .emoji h2 {
-    font-size: 18px;
-  }
-
-  .emoji div button {
-    font-size: 24px;
-    padding: 10px 14px;
+  .emoji-box {
+    gap: 20px;
+    padding: 30px;
   }
 }

@@ -1,0 +1,125 @@
+:root {
+  --primary-violet: #7c3aed;
+  --success-green: #22c55e;
+  --danger-red: #ef4444;
+  --slate-gray: #64748b;
+  --transition-speed: 0.4s;
+}
+
+.counter-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.counter-card {
+  width: 100%;
+  max-width: 350px;
+  padding: 40px 20px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: background-color var(--transition-speed) ease, 
+              border var(--transition-speed) ease,
+              transform 0.3s ease;
+}
+
+/* Dynamic State Styles */
+.count-zero {
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+}
+
+.count-positive {
+  background-color: #f0fdf4;
+  border: 2px solid #bbf7d0;
+  transform: translateY(-5px); /* Subtle lift when adding value */
+}
+
+.count-negative {
+  background-color: #fef2f2;
+  border: 2px solid #fecaca;
+}
+
+.counter-title {
+  color: var(--primary-violet);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.display-section {
+  margin: 30px 0;
+}
+
+.count-display {
+  font-size: 5rem;
+  font-weight: 800;
+  margin: 0;
+  color: #1e293b;
+  /* Simple animation when the number changes */
+  animation: pulse 0.2s ease-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Button Layout & Styling */
+.button-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inc {
+  background-color: var(--success-green);
+  color: white;
+  grid-column: span 1;
+}
+
+.dec {
+  background-color: var(--danger-red);
+  color: white;
+  grid-column: span 1;
+}
+
+.res {
+  background-color: var(--slate-gray);
+  color: white;
+  grid-column: span 2; /* Reset spans full width */
+  margin-top: 8px;
+}
+
+/* Hover & Active States */
+.btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.res:hover {
+  background-color: #475569;
+}

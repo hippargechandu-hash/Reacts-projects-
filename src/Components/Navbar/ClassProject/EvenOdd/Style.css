@@ -1,102 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', sans-serif;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0d0d;
+  color: #e8e4dc;
+  font-family: 'IBM Plex Mono', monospace;
 }
 
-/* Main Container */
-.evenodd {
+.page {
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(135deg, #4e73df, #1cc88a);
-  padding: 20px;
+  justify-content: center;
+  padding: 2rem 1rem;
+  gap: 2rem;
 }
 
-/* Card Wrapper */
-.evenodd > div {
-  background: #ffffff;
+.page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 8vw, 4rem);
+  letter-spacing: 4px;
+  color: #e8e4dc;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
   width: 100%;
-  max-width: 400px;
-  padding: 30px;
-  margin: 15px;
-  border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  transition: 0.3s ease;
+  max-width: 680px;
 }
 
-.evenodd > div:hover {
-  transform: translateY(-5px);
+.card {
+  border: 1px solid #2a2a2a;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  background: #141414;
+  transition: border-color 0.2s;
 }
 
-/* Titles */
-h2 {
-  font-size: 22px;
-  margin-bottom: 15px;
-  color: #0fdd79;
+.card:hover { border-color: #444; }
+
+.card-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  position: absolute;
+  top: 14px;
+  left: 18px;
 }
 
-h3 {
-  font-size: 28px;
-  margin-bottom: 10px;
-  color: #4e73df;
+.even-card .card-label { color: #5b9cf6; }
+.odd-card  .card-label { color: #f0854a; }
+
+.count-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 16vw, 7rem);
+  line-height: 1;
+  margin-top: 1.5rem;
+  transition: color 0.15s;
 }
 
-/* Paragraph */
-p {
-  font-size: 14px;
-  margin-bottom: 15px;
-  color: #666;
+.even-card .count-display { color: #5b9cf6; }
+.odd-card  .count-display { color: #f0854a; }
+
+.card-hint {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-/* Buttons */
-button {
-  padding: 10px 18px;
-  margin: 5px 5px 10px 0;
-  border: none;
-  border-radius: 8px;
+.flash-msg {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  animation: fadeIn 0.2s ease;
+}
+
+.even-card .flash-msg { color: #5b9cf6; background: #5b9cf610; }
+.odd-card  .flash-msg { color: #f0854a; background: #f0854a10; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  font-weight: 400;
+  background: #1e1e1e;
+  color: #e8e4dc;
+  border: 1px solid #2a2a2a;
+  padding: 12px;
   cursor: pointer;
-  font-size: 14px;
-  transition: 0.3s ease;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  border-radius: 1px;
 }
 
-/* Increment Button */
-button:first-of-type {
-  background-color: #1cc88a;
-  color: white;
+.btn:hover  { background: #252525; border-color: #444; }
+.btn:active { transform: scale(0.97); }
+
+.btn-random {
+  width: 100%;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px;
+  color: #777;
 }
 
-button:first-of-type:hover {
-  background-color: #17a673;
-}
+.btn-random:hover { color: #e8e4dc; }
 
-/* Decrement Button */
-button:last-of-type {
-  background-color: #e74a3b;
-  color: white;
-}
-
-button:last-of-type:hover {
-  background-color: #c0392b;
-}
-
-/* Responsive Design */
-@media (min-width: 768px) {
-  .evenodd {
-    flex-direction: row;
-  }
-}
-
-@media (max-width: 767px) {
-  .evenodd {
-    flex-direction: column;
-  }
-
-  .evenodd > div {
-    max-width: 100%;
-  }
+@media (max-width: 400px) {
+  .card { padding: 1.5rem 1.25rem; }
+  .count-display { font-size: 5rem; }
 }

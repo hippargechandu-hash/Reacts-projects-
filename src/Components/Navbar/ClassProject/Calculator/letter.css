@@ -1,0 +1,78 @@
+/* 1. Full Page Centering */
+.page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #020617; /* Dark Slate 950 */
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* 2. Card Container */
+.calculator-card {
+  width: 90%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 3. Modern Heading */
+.title {
+  color: #ffffff;
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* 4. The Input (Glass Effect) */
+.search-input {
+  width: 100%;
+  height: 4rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 2px solid #1e293b;
+  border-radius: 1rem;
+  padding: 0 1.5rem;
+  font-size: 1.125rem;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 1.5rem;
+}
+
+.search-input:focus {
+  border-color: #0ea5e9; /* Sky 500 */
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+  transform: translateY(-4px); /* Floating effect */
+}
+
+/* 5. The Counter Display (Button Look) */
+.counter-badge {
+  background-color: #0ea5e9;
+  color: #020617;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+  transition: transform 0.2s;
+}
+
+.counter-badge span {
+  font-size: 1.5rem;
+  margin-left: 0.25rem;
+}
+
+/* 6. Responsive Tweaks */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+}

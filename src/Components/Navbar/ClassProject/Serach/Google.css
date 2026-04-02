@@ -1,0 +1,155 @@
+/* Full Page Centering */
+.google-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.search-container {
+  width: 100%;
+  max-width: 584px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -80px; /* Positions logo slightly above center */
+}
+
+.google-logo {
+  width: 272px;
+  height: auto;
+  margin-bottom: 25px;
+}
+
+/* Search Box Container */
+.search-box-wrapper {
+  width: 100%;
+  position: relative;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  background: #fff;
+}
+
+/* The "Google Glow" effect on hover/focus */
+.search-box-wrapper:hover, 
+.search-box-wrapper:focus-within {
+  box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+  border-color: rgba(223,225,229,0);
+}
+
+/* Flat bottom when results are showing */
+.search-box-wrapper.has-results {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+}
+
+.search-icon {
+  color: #9aa0a6;
+  margin-right: 12px;
+  font-size: 14px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+  height: 28px;
+  color: #202124;
+}
+
+/* Results Dropdown */
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #dfe1e5;
+  position: absolute;
+  width: 100%;
+  background: #fff;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 4px 6px rgba(32,33,36,0.28);
+  z-index: 10;
+  padding-bottom: 10px;
+}
+
+.result-item {
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.result-item:hover {
+  background-color: #f1f3f4;
+}
+
+.clock-icon {
+  margin-right: 14px;
+  color: #9aa0a6;
+  font-size: 14px;
+}
+
+.name-text {
+  font-size: 15px;
+  color: #202124;
+}
+
+/* --- Special "Avinash" Block Color --- */
+.special-block {
+  background-color: #e8f0fe; /* Light Blue background */
+  margin: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid #4285f4; /* Google Blue border */
+}
+
+.special-block .name-text {
+  color: #1967d2; /* Focused dark blue */
+  font-weight: 700;
+}
+
+.special-block:hover {
+  background-color: #d2e3fc;
+  transform: scale(1.01); /* Small pop effect */
+}
+
+/* Bottom Buttons */
+.button-row {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+}
+
+.google-btn {
+  background-color: #f8f9fa;
+  border: 1px solid #f8f9fa;
+  border-radius: 4px;
+  color: #3c4043;
+  font-size: 14px;
+  padding: 0 16px;
+  line-height: 34px;
+  height: 36px;
+  cursor: pointer;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.google-btn:hover {
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+  color: #202124;
+}

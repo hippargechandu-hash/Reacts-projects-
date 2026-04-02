@@ -1,40 +1,31 @@
-import React, { useState } from 'react'
-import "../ClassStyle.css";
+import React, { useState } from "react";
 
-function FruitsCounter() {
-    const [mango ,setmango] = useState(0);
-    const [banana ,setBanana] = useState(0);
+import "./Fruits.css"
 
-    const counter=()=>{
-        setmango(pre=>pre =pre+1)
-    }
-    const count=()=>{
-        setBanana(pre=>pre=pre+1)
-    }
+function Mango() {
+  const [mango, setMango] = useState(0);
+  const [banana, setBanana] = useState(0);
 
-    const handlereset =()=>{
-      setBanana(0)
-      setmango(0)
-    }
+  const mangoCount = () => setMango(mango + 1);
+  const bananaCount = () => setBanana(banana + 1);
 
   return (
+    <div className="nn">
+      <h1 style={{ color: "block" }}>
+        Bob ate <span>{mango}</span> mangoes and <span>{banana}</span> bananas
+      </h1>
 
-    <div>
-      <div className='fruits'>
-        <h2>Bob ate <span style={{color:"yellow"}}>{mango}</span> mangoes <span style={{color:"yellow"}}>{banana}</span> bananas</h2>
-        <div className='images'>
-        <img src="./images/Mango.png" alt="not found" />
-        <img src="./images/Banana.png" alt="not found" />
-         </div>
-        <button onClick={counter}>Eat Mango</button>
-        <button onClick={count}>Eat Banana</button>
-        <div>
-        <button onClick={handlereset}>Reset</button>
+      <div className="print">
+        <img src="./images/mongo.png" alt="Mango" />
+        <img src="./images/banana.png" alt="Banana" />
+
+        <div className="Banana">
+          <button onClick={mangoCount}>Mango</button>
+          <button onClick={bananaCount}>Banana</button>
         </div>
-       
       </div>
     </div>
-  )
+  );
 }
 
-export default FruitsCounter
+export default Mango;

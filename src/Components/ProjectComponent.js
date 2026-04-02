@@ -1,7 +1,7 @@
 
 import "./ProjectComponent.css";
 import SwitchTheme from "./MyProject/SwitchTheme";
-import WeatherApi from "./MyProject/WeatherApi";
+
 import Counter from "./MyProject/Counter";
 import UserProfiles from "./Navbar/UserProfile/UserProfiles";
 import RandomGenerated from "./Navbar/ClassProject/Calculator/RandomGenerated";
@@ -24,7 +24,7 @@ const ProjectComponent = () => {
   const [activeTab, setActiveTab] = useState('Weather');
 
   const menuItems = [
-    { id: 'Weather', component: <WeatherApi />, label: 'Weather' },
+   
     { id: 'Profile', component: <UserProfiles />, label: 'Profile' },
     { id: 'Counter', component: <Counter />, label: 'Counter' },
     { id: 'Todo', component: <SimpleTodoList />, label: 'Tasks' },

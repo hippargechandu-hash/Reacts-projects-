@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import "../ClassStyle.css";
-
+import '../Calculator/Random.css'
 function RandomGenerated() {
 
     const [numberval ,setnumberval] = useState(0)
