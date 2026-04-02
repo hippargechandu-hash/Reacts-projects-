@@ -114,7 +114,9 @@ function UserProfiles() {
       <div className="search-header">
         <h1 className="page-title">Team Directory</h1>
         <div className="search-container">
-          <span className="search-icon">🔍</span>
+          <span className="search-icon">🔍
+            
+          </span>
           <input 
             type="text" 
             className="user-search-input"
