@@ -1,23 +1,81 @@
-.nn{
-    background-color: aliceblue;
-    height: 300px;
-    width: 600px;
-    justify-content: center;
-    text-align: center;
-    margin-left: 120px;
-
-}
-h1{
-    margin-top: 30px;
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #ffd93d; /* Vibrant Yellow Background */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.print img{
-    width: 250px;
-    height: 150px;
-    margin: 10px;
+.fruit-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 600px;
 }
-.Banana{
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+
+.title {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* The number highlights */
+.count-block {
+  background-color: #333;
+  color: #ffde03;
+  padding: 2px 10px;
+  border-radius: 5px;
+  margin: 0 5px;
+}
+
+.fruit-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.fruit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.fruit-img {
+  width: 120px;
+  height: 120px;
+  transition: transform 0.2s;
+}
+
+.fruit-img:hover {
+  transform: scale(1.1);
+}
+
+/* Button Styling */
+.btn {
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  transition: opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.mango-btn {
+  background-color: #ff8c00; /* Orange */
+}
+
+.banana-btn {
+  background-color: #ffd700; /* Gold/Yellow */
+  color: whitesmoke;
 }

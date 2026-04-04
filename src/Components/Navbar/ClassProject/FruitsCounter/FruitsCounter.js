@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-
-import "./Fruits.css"
+import "./Fruits.css";
 
 function Mango() {
   const [mango, setMango] = useState(0);
@@ -10,18 +9,36 @@ function Mango() {
   const bananaCount = () => setBanana(banana + 1);
 
   return (
-    <div className="nn">
-      <h1 style={{ color: "block" }}>
-        Bob ate <span>{mango}</span> mangoes and <span>{banana}</span> bananas
-      </h1>
+    <div className="app-wrapper">
+      <div className="fruit-card">
+        <h1 className="title">
+          Bob ate <span className="count-block">{mango}</span> mangoes and <span className="count-block">{banana}</span> bananas
+        </h1>
 
-      <div className="print">
-        <img src="./images/mongo.png" alt="Mango" />
-        <img src="./images/banana.png" alt="Banana" />
+        <div className="fruit-container">
+          {/* Mango Block */}
+          <div className="fruit-item">
+            <img 
+              src="https://img.icons8.com/color/144/mango.png" 
+              alt="Mango" 
+              className="fruit-img"
+            />
+            <button className="btn mango-btn" onClick={mangoCount}>
+              Eat Mango
+            </button>
+          </div>
 
-        <div className="Banana">
-          <button onClick={mangoCount}>Mango</button>
-          <button onClick={bananaCount}>Banana</button>
+          {/* Banana Block */}
+          <div className="fruit-item">
+            <img 
+              src="https://img.icons8.com/color/144/banana.png" 
+              alt="Banana" 
+              className="fruit-img"
+            />
+            <button className="btn banana-btn" onClick={bananaCount}>
+              Eat Banana
+            </button>
+          </div>
         </div>
       </div>
     </div>
