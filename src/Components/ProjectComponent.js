@@ -1,6 +1,6 @@
 
 import "./ProjectComponent.css";
-import SwitchTheme from "./MyProject/SwitchTheme";
+// import SwitchTheme from "../../public/SwitchTheme";
 
 import Counter from "./MyProject/Counter";
 import UserProfiles from "./Navbar/UserProfile/UserProfiles";
@@ -21,7 +21,7 @@ import React, { useState } from 'react';
 
 const ProjectComponent = () => {
  
-  const [activeTab, setActiveTab] = useState('Weather');
+  const [activeTab, setActiveTab] = useState('Profile');
 
   const menuItems = [
    
@@ -36,6 +36,7 @@ const ProjectComponent = () => {
     { id: 'FruitEat', component: <FruitsCounter />, label: 'FruitEat' },
     { id: 'lettercount', component: <LettersCalculator />, label: 'letterCounter' },
     { id: 'RandomNumber', component: <RandomGenerated />, label: 'RandomNumber' }
+    
     
   ];
 
@@ -64,9 +65,9 @@ const ProjectComponent = () => {
       </main>
       
     
-      <div className="floating-theme">
+      {/* <div className="floating-theme">
         <SwitchTheme />
-      </div>
+      </div> */}
     </div>
   );
 };

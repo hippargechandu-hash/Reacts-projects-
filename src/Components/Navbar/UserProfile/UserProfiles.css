@@ -1,38 +1,94 @@
-/* Target the image container inside your HeaderEx component */
-.profiles-grid img {
-  width: 100px;          /* Small, consistent width */
-  height: 100px;         /* Same height for a perfect circle/square */
-  object-fit: cover;    /* Prevents the image from stretching */
-  border-radius: 50%;   /* Makes it a circle */
-  border: 3px solid #3b82f6; /* Optional: adds a blue border around the photo */
-  margin-bottom: 15px;  /* Space between image and name */
-  background-color: #334155; /* Fallback color while loading */
+/* Container Background */
+.profiles-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  color: #f8fafc;
+  font-family: 'Inter', sans-serif;
 }
 
-/* If you want the image and text to be in a specific container */
-.profile-card {
-  background: #1e293b;
-  padding: 24px;
-  border-radius: 20px;
+/* Header & Search Section */
+.search-header {
+  max-width: 800px;
+  margin: 0 auto 50px auto;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.search-container {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center; /* Centers the small image */
-  transition: transform 0.3s ease;
-  border: 1px solid #334155;
+  justify-content: center;
 }
 
-.profile-card:hover {
-  transform: translateY(-5px);
-  border-color: #3b82f6;
+/* Glassmorphic Input */
+.user-search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
-body{
-    background-color: black;
-}
-.user-search-input{
-    height: 50px;
 
-    width: 250px;
-    background-color: #1e293b;
-    border-radius: 20px;
-    text-align: center;
+.user-search-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.user-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Grid Layout */
+.profiles-grid {
+  display: grid;
+  /* Creates 2 equal columns */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 30px; 
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 30px;
+}
+
+
+@media (max-width: 768px) {
+  .profiles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* No Results Message */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #94a3b8;
+  margin-top: 50px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.8rem;
+  }
+  
+  .profiles-grid {
+    grid-template-columns: 1fr;
+  }
 }

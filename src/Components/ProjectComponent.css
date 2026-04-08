@@ -1,143 +1,113 @@
-/* .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 30px;
-}
-
-.theme-section {
-  background: #e8f5e9;
-  padding: 20px;
-  margin-top: 30px;
-  border-radius: 10px;
-}
-
-.weather-section {
-  background: #e8f5e9;
-  padding: 20px;
-  border-radius: 10px;
-}
-
-.counter-section {
-  background: #e3f2fd;
-  padding: 20px;
-  border-radius: 10px;
-}
-
-.profile-section {
-  background: #f3e5f5;
-  padding: 20px;
-  border-radius: 10px;
-  
-}
-.section{
-  background: #f3e5f5;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 10px 10px 10px 10px rgb(161, 134, 97);
-  font-size: 20px;
-} */
-
-/* General Reset & Background */
-
+/* 1. Base Variables & Layout */
 :root {
-  --primary: #6366f1;
-  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --text: #1e293b;
+  --primary-color: #4a90e2;
+  --bg-dark: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #ffffff;
+  --nav-height: 70px;
+  --transition: all 0.3s ease;
 }
 
 .app-container {
-  min-height: 100vh;
-  background: var(--bg-gradient);
-  border-radius: 20px;
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* Navigation Bar */
+/* 2. Top Navigation Styling */
 .top-nav {
-  width: 100%;
-  background: white;
-  border-radius: 20px;
-  padding: 1rem 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  height: var(--nav-height);
+  background-color: var(--card-bg);
+  border-bottom: 1px solid #333;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
 }
 
+/* The horizontal scroll container */
 .nav-scroll {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   overflow-x: auto;
-  padding: 0 20px;
-  scrollbar-width: none; /* Hide scrollbar for Chrome/Safari */
+  white-space: nowrap;
+  padding: 10px 0;
+  width: 100%;
+  scrollbar-width: none; /* Firefox */
 }
 
+.nav-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* 3. Navigation Buttons */
 .nav-btn {
-  padding: 10px 20px;
-  border: none;
-  background: #f1f5f9;
-  color: #64748b;
-  border-radius: 30px;
+  padding: 8px 20px;
+  border-radius: 25px;
+  border: 1px solid #444;
+  background: transparent;
+  color: #aaa;
   cursor: pointer;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: all 0.3s ease;
+  font-weight: 500;
+  transition: var(--transition);
+  flex-shrink: 0; /* Prevents buttons from squishing */
 }
 
 .nav-btn:hover {
-  background: #e2e8f0;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
 }
 
 .nav-btn.active {
-  background: var(--primary);
+  background-color: var(--primary-color);
   color: white;
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
 }
 
-/* Display Area */
+/* 4. Display Area */
 .display-area {
-  flex-grow: 1;
-  width: 100%;
-  max-width: 900px;
+  flex: 1;
+  padding: 2rem;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
+  align-items: flex-start;
 }
 
 .component-window {
   width: 100%;
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 24px;
-  padding: 30px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  animation: slideUp 0.4s ease-out;
+  max-width: 1200px;
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.4s ease-out;
 }
 
-/* Smooth Entrance Animation */
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* 5. Responsive Adjustments */
+@media (max-width: 768px) {
+  .display-area {
+    padding: 1rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  
+  .component-window {
+    padding: 1rem;
+    border-radius: 0; /* Full width feel on mobile */
+  }
+
+  .nav-btn {
+    padding: 6px 15px;
+    font-size: 14px;
   }
 }
 
-.floating-theme {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
+/* 6. Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

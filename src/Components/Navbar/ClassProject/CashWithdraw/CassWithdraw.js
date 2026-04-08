@@ -27,15 +27,15 @@ function CassWithdraw() {
   return (
     <div className="page-wrapper">
       <div className="cash-card">
-        <h2 className="main-title">ATM Dashboard</h2>
+        <h2 className="main-title">CashWithdraw</h2>
         
-        {/* Balance Display Block */}
-        <div className="balance-block">
+        
+        { <div className="balance-block">
           <span>Current Balance</span>
           <h1 className="amount">₹{balance}</h1>
-        </div>
+        </div> 
 
-        {/* Withdraw Section */}
+           }
         <div className="section">
           <p className="section-title">Withdraw Cash</p>
           <div className="input-group">

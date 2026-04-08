@@ -1,50 +1,67 @@
-/* 1. The Container */
-.emoji-box {
-  background: #ffffff;
-  padding: 40px 60px; /* Increased padding for a larger card */
-  border-radius: 32px;
-  display: flex;
-  gap: 40px; /* More space between emojis */
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
-}
-
-/* 2. Emoji Button Size */
-.emoji-btn {
-  background: transparent;
-  border: none;
-  
-  /* Increased from 3.5rem to 5rem */
-  font-size: 5rem; 
-  
-  cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+/* Main container */
+.container {
+  height: 60vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  padding: 10px;
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  border-radius: 15px;
+  padding: 30px;
+  font-family: Arial, sans-serif;
 }
 
-/* 3. Hover Effect (The "Pop") */
+/* Question text */
+.question {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Emoji box */
+.emoji-box {
+  display: flex;
+  gap: 20px;
+}
+
+/* Emoji buttons */
+.emoji-btn {
+  font-size: 35px;
+  padding: 15px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+}
+
+/* Hover effect */
 .emoji-btn:hover {
-  /* Increases the size even more on hover */
-  transform: scale(1.4); 
-  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.15));
+  transform: scale(1.2);
+  background: #dbeafe;
 }
 
-/* 4. Active Click Effect */
-.emoji-btn:active {
-  transform: scale(0.9);
-  transition: transform 0.1s;
+/* Thank you text */
+.h2 {
+  font-size: 28px;
+  color: #16a34a;
+  background: #ecfdf5;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  animation: fadeIn 0.4s ease;
 }
 
-/* 5. Mobile Adjustment */
-@media (max-width: 480px) {
-  .emoji-btn {
-    font-size: 3.5rem; /* Slightly smaller for mobile screens */
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  .emoji-box {
-    gap: 20px;
-    padding: 30px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
