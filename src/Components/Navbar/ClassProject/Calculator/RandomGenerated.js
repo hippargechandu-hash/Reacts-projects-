@@ -15,6 +15,7 @@ function RandomGenerated() {
     <div className='random'>
       <h1>RandomNumber Generate</h1><br />
       <button onClick={randomfunc}>Generate</button>
+      <br></br>
       {numberval}
     </div>
   )
